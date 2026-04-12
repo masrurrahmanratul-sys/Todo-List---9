@@ -11,8 +11,9 @@ if (saved) {
     currentproject = projects.length > 0 ? projects[0] : projectfactory("Default")  ;
 } else {
     currentproject = projectfactory("Default");
-    projects.push(defaultproject);
-    currentproject = defaultproject;
+    projects.push(currentproject);
+    currentproject.todos.push(todofactory("Example Task", "This is an example task. You can delete it or edit it.", "2024-12-31", "", [], "High")); 
+    
 }
 
 // save to localStorage
