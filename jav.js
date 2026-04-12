@@ -12,8 +12,7 @@ if (saved) {
 } else {
     currentproject = projectfactory("Default");
     projects.push(currentproject);
-    currentproject.todos.push(todofactory("Example Task", "This is an example task. You can delete it or edit it.", "2024-12-31", "", [], "High")); 
-    
+    currentproject.todos.push(todofactory("Example Task", "This is an example task. You can delete it or edit it.", "2024-12-31", "", [], "High"));  
 }
 
 // save to localStorage
