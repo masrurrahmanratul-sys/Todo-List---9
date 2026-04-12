@@ -1,217 +1,329 @@
-*,
-*::before,
-*::after {
+/* ─── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
+/* ─── CSS Variables ─────────────────────────────────────────── */
+:root {
+  --bg:           #1a1b1e;
+  --surface:      #25262b;
+  --surface-2:    #2c2d33;
+  --border:       #3a3b42;
+  --text:         #e8eaed;
+  --text-muted:   #9aa0a6;
+  --accent:       #8ab4f8;
+  --accent-glow:  rgba(138, 180, 248, 0.15);
+  --danger:       #f28b82;
+  --danger-glow:  rgba(242, 139, 130, 0.15);
+  --low:          #81c995;
+  --medium:       #fdd663;
+  --high:         #f28b82;
+  --radius:       12px;
+  --radius-sm:    8px;
+  --transition:   0.2s ease;
+}
+
+/* ─── Body ──────────────────────────────────────────────────── */
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #1a1a2e;
-  color: #eee;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   min-height: 100vh;
-  padding: 2rem;
+  padding: 40px 16px;
+  line-height: 1.5;
 }
 
-/* ===== LIBRARY GRID ===== */
-#library-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 1.5rem;
-  max-width: 1200px;
-  margin: 0 auto 2rem;
+/* ─── Container ─────────────────────────────────────────────── */
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 36px 32px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
 }
 
-/* ===== BOOK CARDS ===== */
-.book-card {
-  background: #16213e;
-  border-left: 4px solid #e94560;
-  border-radius: 8px;
-  padding: 1.5rem;
+/* ─── Headings ──────────────────────────────────────────────── */
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, var(--accent), #c58af9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 4px;
+}
+
+#current-project-name {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+  padding-left: 2px;
+  letter-spacing: 0.3px;
+}
+
+#current-project-name::before {
+  content: "📁 ";
+}
+
+/* ─── Input Container ───────────────────────────────────────── */
+.input-container {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 24px;
 }
 
-.book-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+/* ─── Inputs & Select ───────────────────────────────────────── */
+input[type="text"],
+input[type="date"],
+select {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: 0.9rem;
+  padding: 10px 14px;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
 }
 
-.book-card h2 {
-  font-size: 1.25rem;
-  color: #e94560;
-  margin-bottom: 0.25rem;
+input[type="text"]::placeholder {
+  color: var(--text-muted);
 }
 
-.book-card p {
-  font-size: 0.95rem;
-  color: #b0b0c0;
-  line-height: 1.4;
+input[type="text"]:focus,
+input[type="date"]:focus,
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
 }
 
-/* ===== BUTTONS (shared) ===== */
+#task-input {
+  flex: 1 1 180px;
+}
+
+#date-input {
+  flex: 0 1 150px;
+  color-scheme: dark;
+}
+
+#priority {
+  flex: 0 1 120px;
+  cursor: pointer;
+}
+
+#priority option {
+  background: var(--surface-2);
+}
+
+/* ─── Buttons ───────────────────────────────────────────────── */
 button {
   cursor: pointer;
-  border: none;
-  border-radius: 6px;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  padding: 0.5rem 1rem;
-  transition: background 0.2s ease, transform 0.1s ease;
-}
-
-button:active {
-  transform: scale(0.97);
-}
-
-/* ===== CARD BUTTONS ===== */
-.book-card button {
-  margin-top: 0.25rem;
-  padding: 0.45rem 0.8rem;
-  color: #fff;
-}
-
-/* Delete button */
-.book-card button:nth-of-type(1) {
-  background: #e94560;
-}
-
-.book-card button:nth-of-type(1):hover {
-  background: #c73650;
-}
-
-/* Toggle Read button */
-.book-card button:nth-of-type(2) {
-  background: #0f3460;
-  border: 1px solid #e9456050;
-}
-
-.book-card button:nth-of-type(2):hover {
-  background: #1a4a80;
-}
-
-/* ===== NEW BOOK BUTTON ===== */
-#new-book-btn {
-  display: block;
-  margin: 0 auto;
-  padding: 0.75rem 2rem;
-  font-size: 1rem;
-  background: #e94560;
-  color: #fff;
-  letter-spacing: 0.5px;
-}
-
-#new-book-btn:hover {
-  background: #c73650;
-}
-
-/* ===== HOVER EFFECTS ===== */
-button:hover {
-  opacity: 0.85;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4);
-  transition: all 0.5s ease;
-}
-
-/* ===== DIALOG ===== */
-#book-dialog {
+  border-radius: var(--radius-sm);
   border: none;
-  border-radius: 12px;
-  background: #16213e;
-  color: #eee;
-  padding: 2rem;
-  min-width: 320px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  padding: 10px 18px;
+  transition: all var(--transition);
 }
 
-#book-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(4px);
+#add-btn {
+  background: linear-gradient(135deg, var(--accent), #c58af9);
+  color: #1a1b1e;
+  flex: 0 0 auto;
+  letter-spacing: 0.3px;
 }
 
-/* ===== FORM ===== */
-#book-form {
+#add-btn:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(138, 180, 248, 0.35);
+}
+
+#add-btn:active {
+  transform: translateY(0);
+}
+
+/* ─── Todo List ─────────────────────────────────────────────── */
+#todolist {
+  list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 1.2rem;
+  gap: 10px;
+  margin-bottom: 36px;
 }
 
-#book-form label {
+#todolist li {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
-  font-size: 0.95rem;
-  color: #b0b0c0;
+  gap: 4px;
+  animation: slideIn 0.25s ease;
+  transition: border-color var(--transition), box-shadow var(--transition);
 }
 
-/* Checkbox label stays horizontal */
-#book-form label:has(#hasRead) {
-  flex-direction: row;
-  align-items: center;
-  gap: 0.6rem;
+#todolist li:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
 }
 
-#book-form input[type="text"],
-#book-form input[type="number"] {
-  padding: 0.5rem 0.75rem;
-  border: 1px solid #0f3460;
-  border-radius: 6px;
-  background: #1a1a2e;
-  color: #eee;
-  font-size: 0.95rem;
-  outline: none;
-  transition: border-color 0.2s ease;
+/* Priority left-border color coding */
+#todolist li[data-priority="low"] {
+  border-left-color: var(--low);
+}
+#todolist li[data-priority="medium"] {
+  border-left-color: var(--medium);
+}
+#todolist li[data-priority="high"] {
+  border-left-color: var(--high);
 }
 
-@keyframes borderColorChange {
-  100%   { border-color: #e94560; }
-  100%  { border-color: #0f3460; }
-  100%  { border-color: #533483; }
-  100%  { border-color: #00b4d8; }
-  100% { border-color: #e94560; }
+/* Priority badge text color */
+#todolist li[data-priority="low"]    p:nth-child(3) { color: var(--low);    }
+#todolist li[data-priority="medium"] p:nth-child(3) { color: var(--medium); }
+#todolist li[data-priority="high"]   p:nth-child(3) { color: var(--high);   }
+
+/* ─── Projects Section ──────────────────────────────────────── */
+.projects-section {
+  border-top: 1px solid var(--border);
+  padding-top: 28px;
 }
 
-#book-form input[type="text"]:focus,
-#book-form input[type="number"]:focus {
-  animation: borderColorChange 7s infinite;
+.projects-section h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
 }
 
-#book-form input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  accent-color: #e94560;
+.projects-section .input-container,
+.projects-section > input,
+.projects-section > button {
+  display: inline-flex;
 }
 
-/* Submit button */
-#book-form button[type="submit"] {
-  background: #e94560;
-  color: #fff;
-  padding: 0.65rem;
+/* project input row */
+.projects-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-#book-form button[type="submit"]:hover {
-  background: #c73650;
+#project-input {
+  width: 100%;
 }
 
-/* Cancel button */
-#close-btn {
+#add-project-btn {
+  background: var(--surface-2);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  width: 100%;
+}
+
+#add-project-btn:hover {
+  background: var(--accent-glow);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px var(--accent-glow);
+}
+
+#add-project-btn:active {
+  transform: translateY(0);
+}
+
+/* ─── Project List ──────────────────────────────────────────── */
+#projectlist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#projectlist li {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.92rem;
+  transition: all var(--transition);
+  animation: slideIn 0.25s ease;
+}
+
+#projectlist li:hover {
+  border-color: var(--accent);
+  background: var(--accent-glow);
+  color: var(--accent);
+}
+
+/* project delete button (appended after li, not inside) */
+#projectlist + button,
+#projectlist ~ button {
   background: transparent;
-  color: #b0b0c0;
-  border: 1px solid #b0b0c030;
-  padding: 0.65rem;
+  border: 1px solid var(--danger);
+  color: var(--danger);
 }
 
-#close-btn:hover {
-  background: #1a1a2e;
-  color: #fff;
+/* target the deleteBtn2 appended directly into projectlist */
+#projectlist button {
+  background: transparent;
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  align-self: flex-start;
+  margin-top: -4px;
+  margin-left: 8px;
+  margin-bottom: 4px;
 }
 
+#projectlist button:hover {
+  background: var(--danger-glow);
+  box-shadow: 0 2px 10px var(--danger-glow);
+  transform: translateY(-1px);
+}
 
+/* ─── Slide-in Animation ────────────────────────────────────── */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ─── Responsive ────────────────────────────────────────────── */
+@media (max-width: 520px) {
+  .container { padding: 24px 16px; }
+  h1 { font-size: 1.6rem; }
+  .input-container { flex-direction: column; }
+  #date-input, #priority, #task-input { flex: 1 1 100%; }
+}
